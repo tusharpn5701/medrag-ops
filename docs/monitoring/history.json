@@ -399,5 +399,16 @@
   "answer_p95_ms": 11342.76,
   "model_version": "medrag-retriever/v1",
   "drift_auc": 0.9675555555555556
+ },
+ {
+  "generated_at": "2026-12-03T05:35:43Z",
+  "status": "insufficient_data",
+  "n_queries": 0,
+  "low_confidence_rate": null,
+  "latency_p95_ms": null,
+  "retrieval_p95_ms": null,
+  "answer_p95_ms": null,
+  "model_version": "medrag-retriever/v1",
+  "drift_auc": null
  }
 ]
