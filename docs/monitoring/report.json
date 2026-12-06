@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-06T06:01:44Z",
+  "generated_at": "2026-12-06T06:04:01Z",
   "window_days": 7,
   "model_version": "medrag-retriever/v1",
   "retriever": "bge-small",
-  "n_queries": 27,
-  "n_simulated": 27,
+  "n_queries": 37,
+  "n_simulated": 37,
   "daily": {
-    "2026-12-06": 27
+    "2026-12-06": 37
   },
   "daily_simulated": {
-    "2026-12-06": 27
+    "2026-12-06": 37
   },
   "low_confidence_threshold": 0.8156233251094818,
   "reference": {
@@ -17,12 +17,12 @@
     "top_score_median": 0.8661210536956787,
     "query_words_median": 8.0
   },
-  "top_score_median": 0.861221,
-  "low_confidence_rate": 0.3333333333333333,
-  "latency_p50_ms": 7718.9,
-  "latency_p95_ms": 10862.3,
-  "retrieval_p95_ms": 2894.15,
-  "answer_p95_ms": 10862.3,
+  "top_score_median": 0.84962,
+  "low_confidence_rate": 0.3783783783783784,
+  "latency_p50_ms": 6721.7,
+  "latency_p95_ms": 10739.799999999997,
+  "retrieval_p95_ms": 2851.3999999999996,
+  "answer_p95_ms": 10739.799999999997,
   "llm_fallback_rate": 0.0,
   "llm_share": 1.0,
   "query_words_median": 8.0,
@@ -52,6 +52,14 @@
       "top_score": 0.727177
     },
     {
+      "query": "General health. i want to know more about aeortic stenosis",
+      "top_score": 0.739945
+    },
+    {
+      "query": "abscess teeth . Can an abscess teeth cause a heart attack",
+      "top_score": 0.753985
+    },
+    {
       "query": "Ear Ache. My son was treated for otitis media on [DATE]. Pains started the previous night. He is taking amoxicillin and antipyrine-benzocaine 5.5%-1.5% ear drops. This morning he woke up with a bit of",
       "top_score": 0.777195
     },
@@ -69,10 +77,100 @@
     "down": 0,
     "down_rate": null
   },
-  "status": "insufficient_data",
-  "retrain_recommended": false,
+  "drift": {
+    "auc": 0.7010810810810811,
+    "threshold": 0.75,
+    "production_terms": [
+      [
+        "deafness",
+        1.3
+      ],
+      [
+        "early",
+        1.281
+      ],
+      [
+        "kidney",
+        1.28
+      ],
+      [
+        "year",
+        1.183
+      ],
+      [
+        "blood",
+        1.066
+      ],
+      [
+        "days",
+        0.957
+      ],
+      [
+        "spastic",
+        0.907
+      ],
+      [
+        "syndrome inherited",
+        0.827
+      ],
+      [
+        "australia",
+        0.817
+      ],
+      [
+        "capital australia",
+        0.817
+      ],
+      [
+        "capital",
+        0.817
+      ],
+      [
+        "started",
+        0.774
+      ]
+    ],
+    "reference_terms": [
+      [
+        "symptoms",
+        -1.439
+      ],
+      [
+        "syndrome",
+        -1.348
+      ],
+      [
+        "outlook",
+        -1.149
+      ],
+      [
+        "diagnose",
+        -0.751
+      ],
+      [
+        "treatments",
+        -0.728
+      ],
+      [
+        "deficiency",
+        -0.572
+      ],
+      [
+        "dystrophy",
+        -0.558
+      ],
+      [
+        "type",
+        -0.552
+      ]
+    ]
+  },
+  "status": "retrain",
+  "retrain_recommended": true,
   "reasons": [
-    "only 27 queries in the last 7 days (need 30)"
+    "low-confidence rate 38% > 25%"
   ],
-  "alerts": []
+  "alerts": [
+    "p95 retrieval latency 2851 ms > 1500 ms"
+  ]
 }
