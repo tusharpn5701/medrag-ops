@@ -1,18 +1,69 @@
 {
-  "generated_at": "2026-12-05T14:42:07Z",
+  "generated_at": "2026-12-06T06:01:44Z",
   "window_days": 7,
   "model_version": "medrag-retriever/v1",
   "retriever": "bge-small",
-  "n_queries": 0,
-  "n_simulated": 0,
-  "daily": {},
-  "daily_simulated": {},
+  "n_queries": 27,
+  "n_simulated": 27,
+  "daily": {
+    "2026-12-06": 27
+  },
+  "daily_simulated": {
+    "2026-12-06": 27
+  },
   "low_confidence_threshold": 0.8156233251094818,
   "reference": {
     "n": 1020,
     "top_score_median": 0.8661210536956787,
     "query_words_median": 8.0
   },
+  "top_score_median": 0.861221,
+  "low_confidence_rate": 0.3333333333333333,
+  "latency_p50_ms": 7718.9,
+  "latency_p95_ms": 10862.3,
+  "retrieval_p95_ms": 2894.15,
+  "answer_p95_ms": 10862.3,
+  "llm_fallback_rate": 0.0,
+  "llm_share": 1.0,
+  "query_words_median": 8.0,
+  "low_confidence_examples": [
+    {
+      "query": "best budget laptop for programming 2026",
+      "top_score": 0.478673
+    },
+    {
+      "query": "what is the capital of australia",
+      "top_score": 0.543273
+    },
+    {
+      "query": "can my landlord increase rent twice a year",
+      "top_score": 0.582082
+    },
+    {
+      "query": "calcitonin salmon nasal spray.. calcitonin salmon nasal spray. I picked up a bottle of above but noted it had NOT been refrigerated for at least the 3 days since Rx was filled. Box and literature stat",
+      "top_score": 0.659117
+    },
+    {
+      "query": "very worry and need advise .. dear sir i had car accident 2 months a go . other person blood splash one me and i saw a lot of blood on my hand and some on face . not sure about eye . i didn't wash it ",
+      "top_score": 0.711915
+    },
+    {
+      "query": "Prednisone . My husband has been on Prednisone for almost a year for a Cancer treatment he had. He started at 30mg and stayed on 10mg until a couple weeks ago. The prednisone was causing other side ef",
+      "top_score": 0.727177
+    },
+    {
+      "query": "Ear Ache. My son was treated for otitis media on [DATE]. Pains started the previous night. He is taking amoxicillin and antipyrine-benzocaine 5.5%-1.5% ear drops. This morning he woke up with a bit of",
+      "top_score": 0.777195
+    },
+    {
+      "query": "metformin. Does metformin cause high blood pressure?",
+      "top_score": 0.783052
+    },
+    {
+      "query": "Shingles . I am looking for information on how to prevent a shingles outbreak",
+      "top_score": 0.79246
+    }
+  ],
   "feedback": {
     "up": 0,
     "down": 0,
@@ -21,7 +72,7 @@
   "status": "insufficient_data",
   "retrain_recommended": false,
   "reasons": [
-    "only 0 queries in the last 7 days (need 30)"
+    "only 27 queries in the last 7 days (need 30)"
   ],
   "alerts": []
 }
