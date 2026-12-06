@@ -11,7 +11,7 @@ import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from .config import DATA_PROCESSED, DATA_RAW
+from .config import DATA_PROCESSED, DATA_RAW, ROOT
 from .data import LIVEQA_TEST_XML, read_jsonl
 from .text import normalize_ws
 
@@ -33,22 +33,39 @@ def _liveqa_questions() -> list[str]:
     return [q for q in out if len(q) > 10]
 
 
+def _catalogue_questions() -> list[str]:
+    """Templated MedQuAD-style questions: the eval set if present, else the bundle's reference set."""
+    for path in (DATA_PROCESSED / "eval_medquad.jsonl", ROOT / "artifacts" / "bundle" / "reference_queries.jsonl"):
+        if path.exists():
+            return [r["query"] for r in read_jsonl(path)]
+    return []
+
+
+# Share of each kind of question in the "mixed" traffic profile
+MIXED_WEIGHTS = {"catalogue": 0.6, "consumer": 0.3, "off_topic": 0.1}
+
+
 def simulate(url: str, n: int = 60, mix: str = "liveqa", seed: int | None = None) -> dict:
     import json
     rng = random.Random(seed)
-    pool = []
+    pools = {}
     if mix in ("liveqa", "mixed"):
-        pool += _liveqa_questions()
-    if mix in ("medquad", "mixed") and (DATA_PROCESSED / "eval_medquad.jsonl").exists():
-        pool += [r["query"] for r in read_jsonl(DATA_PROCESSED / "eval_medquad.jsonl")]
+        pools["consumer"] = _liveqa_questions()
+    if mix in ("medquad", "mixed"):
+        pools["catalogue"] = _catalogue_questions()
     if mix == "mixed":
-        pool += OFF_TOPIC * 3
+        pools["off_topic"] = OFF_TOPIC
+    pools = {k: v for k, v in pools.items() if v}
+    if not pools:
+        raise RuntimeError(f"no questions available for mix={mix!r}")
+    kinds = list(pools)
+    weights = [MIXED_WEIGHTS.get(k, 1.0) if mix == "mixed" else 1.0 for k in kinds]
     headers = {"Content-Type": "application/json", "x-traffic-source": "simulated",
                "x-admin-token": os.environ.get("MEDRAG_ADMIN_TOKEN", "")}
     ok = errors = 0
     lat = []
     for _ in range(n):
-        q = rng.choice(pool)[:900]
+        q = rng.choice(pools[rng.choices(kinds, weights)[0]])[:900]
         req = urllib.request.Request(url.rstrip("/") + "/ask", data=json.dumps({"query": q}).encode(), headers=headers)
         t0 = time.time()
         try:

@@ -67,11 +67,18 @@ jobs:
       - run: pip install -e ".[train]"
       - name: Export the champion (reference queries + thresholds)
         run: medrag export --role champion --out artifacts/bundle
-      - name: Simulated traffic (manual runs only)
-        if: github.event.inputs.simulate != '' && github.event.inputs.simulate != '0' && env.PUBLIC_URL != ''
+      # Scheduled runs send a small daily sample (labelled "simulated" in logs and on the
+      # dashboard) so the 7-day window is never empty; manual runs send what was asked for.
+      - name: Simulated traffic
+        id: sim
+        if: env.PUBLIC_URL != ''
+        env:
+          SIM_N: ${{ github.event_name == 'schedule' && (vars.MEDRAG_DAILY_SIMULATE || '12') || github.event.inputs.simulate || '0' }}
+          SIM_MIX: ${{ github.event.inputs.mix || 'mixed' }}
         run: |
+          if [ "$SIM_N" = "0" ]; then echo "No simulated traffic requested"; exit 0; fi
           curl -s --max-time 90 "$PUBLIC_URL/health" || true   # wake the free instance
-          medrag simulate --url "$PUBLIC_URL" --n "${{ github.event.inputs.simulate }}" --mix "${{ github.event.inputs.mix }}" | tee sim.json
+          medrag simulate --url "$PUBLIC_URL" --n "$SIM_N" --mix "$SIM_MIX" | tee sim.json
           echo "::notice title=monitor::simulated traffic against $PUBLIC_URL: $(python -c "import json; print(json.load(open('sim.json')))")"
           echo "::notice title=monitor::health: $(curl -s --max-time 30 "$PUBLIC_URL/health")"
       - name: Flush buffered logs from the live API

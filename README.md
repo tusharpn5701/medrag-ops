@@ -56,9 +56,9 @@ From the first full training run on GitHub Actions (October 2026):
 | BM25 | 0.779 | 0.233 | 0.424 |
 | LSA-256, trained on this corpus | 0.259 | 0.143 | 0.156 |
 
-Hybrid candidates (BM25 + LSA, BM25 + bge) are scored in every run and logged to MLflow.
+Hybrid candidates (BM25 + LSA, BM25 + bge) are scored in every run and logged to MLflow. The BM25 + bge hybrid scores highest on the test split (0.478) but lower on validation (0.364), so it is not selected: choosing it from test numbers would leak the test set into model selection.
 
-The pretrained embedding model wins clearly on validation, which is what selection uses, and edges BM25 on the held-out test split. BM25 stays a strong baseline because medical questions hinge on exact disease names. The corpus-trained LSA model blurs those names together, and fusing it in hurts. The gate handles both cases without a human in the loop: a retrain on unchanged data produced an identical bge model, which was registered as v2 but not promoted, and in local testing an LSA challenger was blocked by both guardrails.
+The pretrained embedding model wins clearly on validation, which is what selection uses, and edges BM25 on the held-out test split. BM25 stays a strong baseline because medical questions hinge on exact disease names. The corpus-trained LSA model blurs those names together, and fusing it in hurts. The gate handles both cases without a human in the loop: a retrain on unchanged data produced an identical bge model, which was registered as v2 but not promoted, and in local testing an LSA challenger was blocked by both guardrails. In production, drift in simulated consumer traffic triggered retraining on 26 and 29 November 2026; both runs re-selected bge-small, tied the champion on the test split and were not promoted.
 
 ### Drift detection, explained
 
@@ -106,9 +106,9 @@ Set `GROQ_API_KEY` to get LLM answers; without it the service uses extractive an
 * **Small held-out set.** The promotion decision rests on 19 graded consumer questions, so small differences are noise. Guardrails on the 1,000-question MedQuAD set guard against obvious regressions.
 * **Unjudged answers count as non-relevant**, as in TREC pooling, so absolute scores understate quality.
 * **LLM-judged production labels** are pooled from the current champion only, so they favour it. They inform selection; the NIH-judged test split alone decides promotion.
-* **Retrieval confidence** is the best hit's BM25 score against the 10th percentile of reference queries. On a 25-question off-topic probe it separates off-topic from medical questions with AUC 0.91, which is useful as a monitoring signal but not as a hard refusal rule.
+* **Retrieval confidence** is the best hit's score from the serving retriever (cosine similarity for the bge-small champion), compared with the 10th percentile of the reference queries' best hits. It is a monitoring signal for unusual questions, not a rule for refusing to answer.
 * **Embedding cost:** embedding the 28,844 passages with bge-small takes most of an hour on a free GitHub runner, so embeddings are cached by (model, corpus) hash between runs. Retraining is fast until the corpus changes.
-* **Free-tier trade-offs:** Render's free instance sleeps after 15 minutes, so the first request can take a minute. Request logs are batched to the bucket every 25 requests or 60 seconds and on shutdown, and the monitor flushes the live service before it reads.
+* **Free-tier trade-offs:** Render's free instance sleeps after 15 minutes, so the first request can take a minute. Request logs are batched to the bucket every 25 requests or 60 seconds and on shutdown, and the monitor flushes the live service before it reads. The monitor also sends a small daily sample of questions (12 by default, labelled simulated) so the 7-day dashboard window is never empty; set the `MEDRAG_DAILY_SIMULATE` variable to `0` to turn it off.
 * **Registry roles** use MLflow aliases where the server supports them and fall back to version tags otherwise.
 * **Privacy:** emails and phone numbers are stripped before any query is logged. The demo asks users not to enter personal details.
 
