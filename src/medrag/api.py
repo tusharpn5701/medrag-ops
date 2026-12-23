@@ -5,6 +5,7 @@ Endpoints
   GET  /health        readiness, model version, generator mode
   POST /search        ranked NIH passages
   POST /ask           answer with numbered citations
+  POST /agent         tool-calling agent: searches (again if needed), answers or asks back
   POST /feedback      thumbs up/down on a previous answer
   GET  /metrics       Prometheus metrics
   GET  /admin/logs    recent request logs (needs MEDRAG_ADMIN_TOKEN)
@@ -24,6 +25,7 @@ from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_
 from pydantic import BaseModel, Field
 
 from . import __version__
+from .agent import run_agent
 from .config import get_settings
 from .generate import Generator, Prompt
 from .logsink import RequestLogger
@@ -37,6 +39,7 @@ TOP_SCORE = Histogram("medrag_top_score", "Retrieval score of the best hit",
                       buckets=(0.01, 0.02, 0.05, 0.1, 0.5, 1, 2, 5, 10, 20, 40))
 LOW_CONF = Counter("medrag_low_confidence_total", "Queries whose best hit is below the reference threshold")
 GEN = Counter("medrag_generation_total", "Answers by generation mode", ["mode"])
+AGENT = Counter("medrag_agent_total", "Agent runs by outcome", ["status"])
 GEN_ERR = Counter("medrag_generation_errors_total", "LLM failures that fell back to extractive answers")
 FEEDBACK = Counter("medrag_feedback_total", "User feedback", ["rating"])
 
@@ -179,6 +182,27 @@ def ask(q: Query, request: Request):
     return {"request_id": rid, "answer": ans.text, "citations": ans.citations, "mode": ans.mode,
             "low_confidence": low, "disclaimer": STATE["prompt"].disclaimer, "model_version": b.version,
             "latency_ms": round(ms, 1), "sources": _hits_public(hits)}
+
+
+@app.post("/agent")
+def agent(q: Query, request: Request):
+    _check_rate(request)
+    rid, t0 = uuid.uuid4().hex[:12], time.perf_counter()
+    with LATENCY.labels("agent").time():
+        b, hits, rms, top, low = _retrieve(q, "agent")  # length check, confidence metrics
+        g: Generator = STATE["generator"]
+        res = run_agent(q.query, b.search, g.client, g.model, k=q.k, max_tokens=g.max_tokens,
+                        reasoning_effort=STATE["settings"].llm_reasoning_effort or None)
+    AGENT.labels(res.status).inc()
+    ms = 1000 * (time.perf_counter() - t0)
+    _log("agent", rid, q, hits, top, low, ms, rms, 200,
+         {"source": _source(request), "agent_status": res.status, "agent_reason": res.reason,
+          "agent_steps": res.steps, "citations": res.citations})
+    REQUESTS.labels("agent", "200").inc()
+    return {"request_id": rid, "status": res.status, "answer": res.text, "citations": res.citations,
+            "steps": res.steps, "disclaimer": STATE["prompt"].disclaimer, "model_version": b.version,
+            "latency_ms": round(ms, 1), "sources": _hits_public([{**h, "rank": i + 1}
+                                                                 for i, h in enumerate(res.sources)])}
 
 
 @app.post("/feedback")

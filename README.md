@@ -26,6 +26,10 @@ flowchart LR
 
 Ask a consumer health question ("my dad has high blood pressure, what should he eat?"). The service retrieves the most relevant passages from 28,844 chunks of NIH answers (cancer.gov, GARD, Genetics Home Reference, MedlinePlus, NIDDK, NINDS, NHLBI, CDC, NIHSeniorHealth). An LLM writes a short answer that cites every sentence ([1], [2]). If no LLM key is set, or the provider fails, the service quotes the best passages instead, so it never goes down because a third-party API did.
 
+## Agent endpoint
+
+`POST /agent` lets the LLM choose its next step: search the collection (again with different words if needed), answer with citations, or ask the user to clarify. The code limits it to 5 model calls and 3 searches, validates every tool argument, rejects citations to passages it never received, and falls back to an extractive answer on any failure. The response includes the list of steps taken. Offline tests are in `tests/test_agent.py`; `python scripts/agent_eval.py` checks tool choice against the real model.
+
 ## The MLOps loop
 
 | Stage | What happens | Where |
