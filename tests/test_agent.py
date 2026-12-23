@@ -73,6 +73,13 @@ def test_full_width_brackets_count_as_citations():
     assert r.citations == [1] and "[1]" in r.text
 
 
+def test_every_number_in_a_grouped_citation_is_checked():
+    r, _ = run(find("kidney"), find("glaucoma"), answer("See a doctor [1, 2]."))
+    assert r.citations == [1, 2] and "[1][2]" in r.text
+    r, _ = run(find(), answer("See a doctor [1,9]."), answer())
+    assert [s["ok"] for s in r.steps] == [True, False, True]
+
+
 def test_clarification():
     r, _ = run([("ask_for_clarification", {"question": "Which condition do you mean?"})])
     assert r.status == "needs_clarification" and not r.citations

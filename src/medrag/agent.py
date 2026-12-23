@@ -11,6 +11,7 @@ validation and citation checks. If anything goes wrong the user still gets an ex
 from __future__ import annotations
 
 import json
+import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -57,6 +58,13 @@ TOOLS = {
 def tool_specs() -> list[dict]:
     return [{"type": "function", "function": {"name": n, "description": d, "parameters": m.model_json_schema()}}
             for n, (m, d) in TOOLS.items()]
+
+
+def normalize_citations(text: str) -> str:
+    """Rewrite grouped citations such as [1,4] as [1][4], so that every number gets checked."""
+    text = text.replace("\u3010", "[").replace("\u3011", "]")  # gpt-oss sometimes uses these brackets
+    return re.sub(r"\[(\d+(?:\s*[,;]\s*\d+)+)\]",
+                  lambda m: "".join(f"[{n}]" for n in re.findall(r"\d+", m.group(1))), text)
 
 
 @dataclass
@@ -149,7 +157,7 @@ def run_agent(question: str, search: Callable[[str, int], list[dict]], client, m
                         step["ok"] = True
                         return finish("needs_clarification", args.question)
                     else:  # submit_answer
-                        args.answer = args.answer.replace("\u3010", "[").replace("\u3011", "]")  # gpt-oss brackets
+                        args.answer = normalize_citations(args.answer)
                         used = cited_indices(args.answer, len(passages))
                         numbers = cited_indices(args.answer, 10**6)
                         if searched_this_turn:
