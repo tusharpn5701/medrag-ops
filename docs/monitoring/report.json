@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-06T06:04:01Z",
+  "generated_at": "2026-12-23T15:59:03Z",
   "window_days": 7,
   "model_version": "medrag-retriever/v1",
   "retriever": "bge-small",
-  "n_queries": 37,
-  "n_simulated": 37,
+  "n_queries": 40,
+  "n_simulated": 40,
   "daily": {
-    "2026-12-06": 37
+    "2026-12-23": 40
   },
   "daily_simulated": {
-    "2026-12-06": 37
+    "2026-12-23": 40
   },
   "low_confidence_threshold": 0.8156233251094818,
   "reference": {
@@ -17,59 +17,63 @@
     "top_score_median": 0.8661210536956787,
     "query_words_median": 8.0
   },
-  "top_score_median": 0.84962,
-  "low_confidence_rate": 0.3783783783783784,
-  "latency_p50_ms": 6721.7,
-  "latency_p95_ms": 10739.799999999997,
-  "retrieval_p95_ms": 2851.3999999999996,
-  "answer_p95_ms": 10739.799999999997,
-  "llm_fallback_rate": 0.0,
-  "llm_share": 1.0,
-  "query_words_median": 8.0,
+  "top_score_median": 0.839548,
+  "low_confidence_rate": 0.45,
+  "latency_p50_ms": 7888.5,
+  "latency_p95_ms": 11826.82,
+  "retrieval_p95_ms": 376.6699999999998,
+  "answer_p95_ms": 11826.82,
+  "llm_fallback_rate": 0.075,
+  "llm_share": 0.925,
+  "query_words_median": 10.0,
   "low_confidence_examples": [
-    {
-      "query": "best budget laptop for programming 2026",
-      "top_score": 0.478673
-    },
     {
       "query": "what is the capital of australia",
       "top_score": 0.543273
     },
     {
-      "query": "can my landlord increase rent twice a year",
-      "top_score": 0.582082
+      "query": "recipe for vegan chocolate cake",
+      "top_score": 0.59352
     },
     {
-      "query": "calcitonin salmon nasal spray.. calcitonin salmon nasal spray. I picked up a bottle of above but noted it had NOT been refrigerated for at least the 3 days since Rx was filled. Box and literature stat",
-      "top_score": 0.659117
+      "query": "wellbutrin xl 150. how to taper off",
+      "top_score": 0.63252
     },
     {
-      "query": "very worry and need advise .. dear sir i had car accident 2 months a go . other person blood splash one me and i saw a lot of blood on my hand and some on face . not sure about eye . i didn't wash it ",
-      "top_score": 0.711915
+      "query": "CITROBACTOR FREUNDII.. CITROBACTOR FREUNDII. Does ciprofaxin work well? Is there a better drug if so what",
+      "top_score": 0.663514
     },
     {
-      "query": "Prednisone . My husband has been on Prednisone for almost a year for a Cancer treatment he had. He started at 30mg and stayed on 10mg until a couple weeks ago. The prednisone was causing other side ef",
-      "top_score": 0.727177
+      "query": "vdrl positive. vdrl positive patients please tell me what are he doing . Diagnosis and precaution",
+      "top_score": 0.706557
+    },
+    {
+      "query": "general health. What are the causes of rib cage pain? And and the remedy",
+      "top_score": 0.72229
     },
     {
       "query": "General health. i want to know more about aeortic stenosis",
       "top_score": 0.739945
     },
     {
+      "query": "Dementia. Is dementia genetically passed down or could anyone get it",
+      "top_score": 0.743645
+    },
+    {
       "query": "abscess teeth . Can an abscess teeth cause a heart attack",
       "top_score": 0.753985
     },
     {
-      "query": "Ear Ache. My son was treated for otitis media on [DATE]. Pains started the previous night. He is taking amoxicillin and antipyrine-benzocaine 5.5%-1.5% ear drops. This morning he woke up with a bit of",
-      "top_score": 0.777195
+      "query": "General health. how does effextor cause ED and what is the mimimum amount that causes ED. I take effexor. Is there a mimimum amount that will not cause ED",
+      "top_score": 0.755313
     },
     {
-      "query": "metformin. Does metformin cause high blood pressure?",
-      "top_score": 0.783052
+      "query": "ClinicalTrials.gov - Question - general information. . My granddaughter was born with Klippel-Tranaunay Syndrome...There is very little information about this. We are looking for the current research ",
+      "top_score": 0.756204
     },
     {
-      "query": "Shingles . I am looking for information on how to prevent a shingles outbreak",
-      "top_score": 0.79246
+      "query": "general health. Is there always elevated temperature associated with appendicitis?",
+      "top_score": 0.76262
     }
   ],
   "feedback": {
@@ -78,99 +82,99 @@
     "down_rate": null
   },
   "drift": {
-    "auc": 0.7010810810810811,
+    "auc": 0.6811875000000001,
     "threshold": 0.75,
     "production_terms": [
       [
-        "deafness",
-        1.3
+        "general",
+        1.552
       ],
       [
-        "early",
-        1.281
+        "fever",
+        1.31
       ],
       [
-        "kidney",
-        1.28
+        "health",
+        1.226
       ],
       [
-        "year",
-        1.183
-      ],
-      [
-        "blood",
-        1.066
-      ],
-      [
-        "days",
-        0.957
-      ],
-      [
-        "spastic",
-        0.907
-      ],
-      [
-        "syndrome inherited",
-        0.827
-      ],
-      [
-        "australia",
-        0.817
-      ],
-      [
-        "capital australia",
-        0.817
-      ],
-      [
-        "capital",
-        0.817
+        "hepatitis",
+        0.996
       ],
       [
         "started",
-        0.774
+        0.989
+      ],
+      [
+        "dwarfism",
+        0.892
+      ],
+      [
+        "blood",
+        0.858
+      ],
+      [
+        "does",
+        0.799
+      ],
+      [
+        "skin",
+        0.755
+      ],
+      [
+        "childhood",
+        0.743
+      ],
+      [
+        "general health",
+        0.717
+      ],
+      [
+        "coa",
+        0.716
       ]
     ],
     "reference_terms": [
       [
-        "symptoms",
-        -1.439
-      ],
-      [
-        "syndrome",
-        -1.348
-      ],
-      [
         "outlook",
-        -1.149
+        -1.204
       ],
       [
         "diagnose",
-        -0.751
+        -1.027
       ],
       [
-        "treatments",
-        -0.728
+        "symptoms",
+        -0.968
       ],
       [
-        "deficiency",
-        -0.572
+        "cancer",
+        -0.745
       ],
       [
         "dystrophy",
-        -0.558
+        -0.634
       ],
       [
-        "type",
-        -0.552
+        "risk",
+        -0.59
+      ],
+      [
+        "shingles",
+        -0.514
+      ],
+      [
+        "need",
+        -0.485
       ]
     ]
   },
   "status": "retrain",
   "retrain_recommended": true,
   "reasons": [
-    "low-confidence rate 38% > 25%"
+    "low-confidence rate 45% > 25%"
   ],
   "alerts": [
-    "p95 retrieval latency 2851 ms > 1500 ms"
+    "LLM fallback rate 8% (provider errors or rate limits)"
   ]
 }
