@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T15:59:03Z",
+  "generated_at": "2026-12-24T12:46:41Z",
   "window_days": 7,
   "model_version": "medrag-retriever/v1",
   "retriever": "bge-small",
@@ -82,7 +82,7 @@
     "down_rate": null
   },
   "drift": {
-    "auc": 0.6811875000000001,
+    "auc": 0.68125,
     "threshold": 0.75,
     "production_terms": [
       [
