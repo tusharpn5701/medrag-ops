@@ -1,15 +1,17 @@
 {
-  "generated_at": "2026-12-24T12:46:41Z",
+  "generated_at": "2026-12-25T12:37:14Z",
   "window_days": 7,
   "model_version": "medrag-retriever/v1",
   "retriever": "bge-small",
-  "n_queries": 40,
-  "n_simulated": 40,
+  "n_queries": 52,
+  "n_simulated": 52,
   "daily": {
-    "2026-12-23": 40
+    "2026-12-23": 40,
+    "2026-12-25": 12
   },
   "daily_simulated": {
-    "2026-12-23": 40
+    "2026-12-23": 40,
+    "2026-12-25": 12
   },
   "low_confidence_threshold": 0.8156233251094818,
   "reference": {
@@ -17,15 +19,15 @@
     "top_score_median": 0.8661210536956787,
     "query_words_median": 8.0
   },
-  "top_score_median": 0.839548,
-  "low_confidence_rate": 0.45,
-  "latency_p50_ms": 7888.5,
-  "latency_p95_ms": 11826.82,
-  "retrieval_p95_ms": 376.6699999999998,
-  "answer_p95_ms": 11826.82,
-  "llm_fallback_rate": 0.075,
-  "llm_share": 0.925,
-  "query_words_median": 10.0,
+  "top_score_median": 0.8420624999999999,
+  "low_confidence_rate": 0.4230769230769231,
+  "latency_p50_ms": 7313.950000000001,
+  "latency_p95_ms": 11350.304999999997,
+  "retrieval_p95_ms": 585.875,
+  "answer_p95_ms": 11350.304999999997,
+  "llm_fallback_rate": 0.07692307692307693,
+  "llm_share": 0.9230769230769231,
+  "query_words_median": 9.5,
   "low_confidence_examples": [
     {
       "query": "what is the capital of australia",
@@ -36,8 +38,16 @@
       "top_score": 0.59352
     },
     {
+      "query": "how to fix a leaking kitchen tap",
+      "top_score": 0.613616
+    },
+    {
       "query": "wellbutrin xl 150. how to taper off",
       "top_score": 0.63252
+    },
+    {
+      "query": "calcitonin salmon nasal spray.. calcitonin salmon nasal spray. I picked up a bottle of above but noted it had NOT been refrigerated for at least the 3 days since Rx was filled. Box and literature stat",
+      "top_score": 0.659117
     },
     {
       "query": "CITROBACTOR FREUNDII.. CITROBACTOR FREUNDII. Does ciprofaxin work well? Is there a better drug if so what",
@@ -46,6 +56,10 @@
     {
       "query": "vdrl positive. vdrl positive patients please tell me what are he doing . Diagnosis and precaution",
       "top_score": 0.706557
+    },
+    {
+      "query": "Can cancer spread through blood contact. Sir, after giving an insulin injection to my uncle who is a cancer patient the needle accidentally pined my finger. Is there a problem for me? Plz reply",
+      "top_score": 0.711787
     },
     {
       "query": "general health. What are the causes of rib cage pain? And and the remedy",
@@ -62,18 +76,6 @@
     {
       "query": "abscess teeth . Can an abscess teeth cause a heart attack",
       "top_score": 0.753985
-    },
-    {
-      "query": "General health. how does effextor cause ED and what is the mimimum amount that causes ED. I take effexor. Is there a mimimum amount that will not cause ED",
-      "top_score": 0.755313
-    },
-    {
-      "query": "ClinicalTrials.gov - Question - general information. . My granddaughter was born with Klippel-Tranaunay Syndrome...There is very little information about this. We are looking for the current research ",
-      "top_score": 0.756204
-    },
-    {
-      "query": "general health. Is there always elevated temperature associated with appendicitis?",
-      "top_score": 0.76262
     }
   ],
   "feedback": {
@@ -82,97 +84,97 @@
     "down_rate": null
   },
   "drift": {
-    "auc": 0.68125,
+    "auc": 0.624375,
     "threshold": 0.75,
     "production_terms": [
       [
         "general",
-        1.552
+        1.372
       ],
       [
         "fever",
-        1.31
+        1.104
       ],
       [
         "health",
-        1.226
-      ],
-      [
-        "hepatitis",
-        0.996
-      ],
-      [
-        "started",
-        0.989
-      ],
-      [
-        "dwarfism",
-        0.892
+        1.073
       ],
       [
         "blood",
-        0.858
+        0.975
+      ],
+      [
+        "started",
+        0.831
+      ],
+      [
+        "syndrome inherited",
+        0.823
+      ],
+      [
+        "hepatitis",
+        0.76
+      ],
+      [
+        "dwarfism",
+        0.724
+      ],
+      [
+        "spinal",
+        0.713
+      ],
+      [
+        "hodgkin",
+        0.713
+      ],
+      [
+        "hodgkin lymphoma",
+        0.713
       ],
       [
         "does",
-        0.799
-      ],
-      [
-        "skin",
-        0.755
-      ],
-      [
-        "childhood",
-        0.743
-      ],
-      [
-        "general health",
-        0.717
-      ],
-      [
-        "coa",
-        0.716
+        0.703
       ]
     ],
     "reference_terms": [
       [
         "outlook",
-        -1.204
+        -1.237
       ],
       [
         "diagnose",
-        -1.027
+        -1.173
       ],
       [
         "symptoms",
-        -0.968
-      ],
-      [
-        "cancer",
-        -0.745
+        -0.701
       ],
       [
         "dystrophy",
-        -0.634
+        -0.688
       ],
       [
         "risk",
-        -0.59
+        -0.676
       ],
       [
         "shingles",
-        -0.514
+        -0.581
       ],
       [
-        "need",
-        -0.485
+        "people",
+        -0.543
+      ],
+      [
+        "people affected",
+        -0.543
       ]
     ]
   },
   "status": "retrain",
   "retrain_recommended": true,
   "reasons": [
-    "low-confidence rate 45% > 25%"
+    "low-confidence rate 42% > 25%"
   ],
   "alerts": [
     "LLM fallback rate 8% (provider errors or rate limits)"
