@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T12:37:14Z",
+  "generated_at": "2026-12-26T11:55:47Z",
   "window_days": 7,
   "model_version": "medrag-retriever/v1",
   "retriever": "bge-small",
