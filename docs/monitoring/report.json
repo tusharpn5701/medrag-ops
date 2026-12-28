@@ -1,17 +1,19 @@
 {
-  "generated_at": "2026-12-27T12:03:18Z",
+  "generated_at": "2026-12-28T14:50:51Z",
   "window_days": 7,
   "model_version": "medrag-retriever/v1",
   "retriever": "bge-small",
-  "n_queries": 52,
-  "n_simulated": 52,
+  "n_queries": 64,
+  "n_simulated": 64,
   "daily": {
     "2026-12-23": 40,
-    "2026-12-25": 12
+    "2026-12-25": 12,
+    "2026-12-28": 12
   },
   "daily_simulated": {
     "2026-12-23": 40,
-    "2026-12-25": 12
+    "2026-12-25": 12,
+    "2026-12-28": 12
   },
   "low_confidence_threshold": 0.8156233251094818,
   "reference": {
@@ -20,13 +22,13 @@
     "query_words_median": 8.0
   },
   "top_score_median": 0.8420624999999999,
-  "low_confidence_rate": 0.4230769230769231,
-  "latency_p50_ms": 7313.950000000001,
-  "latency_p95_ms": 11350.304999999997,
-  "retrieval_p95_ms": 585.875,
-  "answer_p95_ms": 11350.304999999997,
-  "llm_fallback_rate": 0.07692307692307693,
-  "llm_share": 0.9230769230769231,
+  "low_confidence_rate": 0.421875,
+  "latency_p50_ms": 6986.450000000001,
+  "latency_p95_ms": 11521.249999999996,
+  "retrieval_p95_ms": 588.0749999999999,
+  "answer_p95_ms": 11521.249999999996,
+  "llm_fallback_rate": 0.0625,
+  "llm_share": 0.9375,
   "query_words_median": 9.5,
   "low_confidence_examples": [
     {
@@ -44,6 +46,10 @@
     {
       "query": "wellbutrin xl 150. how to taper off",
       "top_score": 0.63252
+    },
+    {
+      "query": "I have a question for your website an it seems to have difficulty answering .. I want to know if you take Gabamentine an hydrocodene together what would happen? ; if I take them separately it don't wo",
+      "top_score": 0.64477
     },
     {
       "query": "calcitonin salmon nasal spray.. calcitonin salmon nasal spray. I picked up a bottle of above but noted it had NOT been refrigerated for at least the 3 days since Rx was filled. Box and literature stat",
@@ -72,10 +78,6 @@
     {
       "query": "Dementia. Is dementia genetically passed down or could anyone get it",
       "top_score": 0.743645
-    },
-    {
-      "query": "abscess teeth . Can an abscess teeth cause a heart attack",
-      "top_score": 0.753985
     }
   ],
   "feedback": {
@@ -84,90 +86,90 @@
     "down_rate": null
   },
   "drift": {
-    "auc": 0.624375,
+    "auc": 0.6646875,
     "threshold": 0.75,
     "production_terms": [
       [
         "general",
-        1.372
+        1.226
+      ],
+      [
+        "autoimmune",
+        1.023
       ],
       [
         "fever",
-        1.104
-      ],
-      [
-        "health",
-        1.073
-      ],
-      [
-        "blood",
-        0.975
-      ],
-      [
-        "started",
-        0.831
+        1.023
       ],
       [
         "syndrome inherited",
-        0.823
+        0.986
       ],
       [
-        "hepatitis",
-        0.76
+        "blood",
+        0.835
       ],
       [
-        "dwarfism",
-        0.724
+        "health",
+        0.795
       ],
       [
-        "spinal",
-        0.713
+        "started",
+        0.738
+      ],
+      [
+        "work",
+        0.729
       ],
       [
         "hodgkin",
-        0.713
+        0.655
       ],
       [
         "hodgkin lymphoma",
-        0.713
+        0.655
       ],
       [
-        "does",
-        0.703
+        "spinal",
+        0.649
+      ],
+      [
+        "general health",
+        0.619
       ]
     ],
     "reference_terms": [
       [
         "outlook",
-        -1.237
+        -1.302
       ],
       [
         "diagnose",
-        -1.173
-      ],
-      [
-        "symptoms",
-        -0.701
+        -1.263
       ],
       [
         "dystrophy",
-        -0.688
+        -0.711
       ],
       [
         "risk",
-        -0.676
+        -0.698
       ],
       [
-        "shingles",
-        -0.581
+        "symptoms",
+        -0.624
       ],
       [
-        "people",
-        -0.543
+        "myopathy",
+        -0.56
       ],
       [
-        "people affected",
-        -0.543
+        "prevent",
+        -0.537
+      ],
+      [
+        "type",
+        -0.533
       ]
     ]
   },
@@ -177,6 +179,6 @@
     "low-confidence rate 42% > 25%"
   ],
   "alerts": [
-    "LLM fallback rate 8% (provider errors or rate limits)"
+    "LLM fallback rate 6% (provider errors or rate limits)"
   ]
 }
