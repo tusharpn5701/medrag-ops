@@ -1,19 +1,21 @@
 {
-  "generated_at": "2026-12-28T14:50:51Z",
+  "generated_at": "2026-12-29T13:58:19Z",
   "window_days": 7,
   "model_version": "medrag-retriever/v1",
   "retriever": "bge-small",
-  "n_queries": 64,
-  "n_simulated": 64,
+  "n_queries": 76,
+  "n_simulated": 76,
   "daily": {
     "2026-12-23": 40,
     "2026-12-25": 12,
-    "2026-12-28": 12
+    "2026-12-28": 12,
+    "2026-12-29": 12
   },
   "daily_simulated": {
     "2026-12-23": 40,
     "2026-12-25": 12,
-    "2026-12-28": 12
+    "2026-12-28": 12,
+    "2026-12-29": 12
   },
   "low_confidence_threshold": 0.8156233251094818,
   "reference": {
@@ -21,14 +23,14 @@
     "top_score_median": 0.8661210536956787,
     "query_words_median": 8.0
   },
-  "top_score_median": 0.8420624999999999,
-  "low_confidence_rate": 0.421875,
-  "latency_p50_ms": 6986.450000000001,
-  "latency_p95_ms": 11521.249999999996,
-  "retrieval_p95_ms": 588.0749999999999,
-  "answer_p95_ms": 11521.249999999996,
-  "llm_fallback_rate": 0.0625,
-  "llm_share": 0.9375,
+  "top_score_median": 0.839548,
+  "low_confidence_rate": 0.4473684210526316,
+  "latency_p50_ms": 6861.799999999999,
+  "latency_p95_ms": 11671.575,
+  "retrieval_p95_ms": 593.525,
+  "answer_p95_ms": 11671.575,
+  "llm_fallback_rate": 0.05263157894736842,
+  "llm_share": 0.9473684210526315,
   "query_words_median": 9.5,
   "low_confidence_examples": [
     {
@@ -68,16 +70,16 @@
       "top_score": 0.711787
     },
     {
+      "query": "Plantar Fasiciitis. Is it true that more likely than not that Plantar fasiciitis could be aggravated by a consistancy of weight bearing activities? Are there other forms of aggravation? if so will you",
+      "top_score": 0.712566
+    },
+    {
       "query": "general health. What are the causes of rib cage pain? And and the remedy",
       "top_score": 0.72229
     },
     {
       "query": "General health. i want to know more about aeortic stenosis",
       "top_score": 0.739945
-    },
-    {
-      "query": "Dementia. Is dementia genetically passed down or could anyone get it",
-      "top_score": 0.743645
     }
   ],
   "feedback": {
@@ -86,99 +88,99 @@
     "down_rate": null
   },
   "drift": {
-    "auc": 0.6646875,
+    "auc": 0.6551315789473684,
     "threshold": 0.75,
     "production_terms": [
       [
         "general",
-        1.226
+        1.131
       ],
       [
         "autoimmune",
-        1.023
+        0.945
+      ],
+      [
+        "age",
+        0.94
       ],
       [
         "fever",
-        1.023
+        0.929
       ],
       [
         "syndrome inherited",
-        0.986
-      ],
-      [
-        "blood",
-        0.835
+        0.852
       ],
       [
         "health",
-        0.795
+        0.743
       ],
       [
-        "started",
-        0.738
+        "capital",
+        0.699
+      ],
+      [
+        "capital australia",
+        0.699
+      ],
+      [
+        "australia",
+        0.699
+      ],
+      [
+        "blood",
+        0.671
       ],
       [
         "work",
-        0.729
+        0.666
       ],
       [
-        "hodgkin",
-        0.655
-      ],
-      [
-        "hodgkin lymphoma",
-        0.655
-      ],
-      [
-        "spinal",
-        0.649
-      ],
-      [
-        "general health",
-        0.619
+        "started",
+        0.614
       ]
     ],
     "reference_terms": [
       [
         "outlook",
-        -1.302
+        -1.346
       ],
       [
         "diagnose",
-        -1.263
-      ],
-      [
-        "dystrophy",
-        -0.711
+        -1.34
       ],
       [
         "risk",
-        -0.698
+        -0.736
       ],
       [
-        "symptoms",
-        -0.624
-      ],
-      [
-        "myopathy",
-        -0.56
-      ],
-      [
-        "prevent",
-        -0.537
+        "dystrophy",
+        -0.731
       ],
       [
         "type",
-        -0.533
+        -0.616
+      ],
+      [
+        "people affected",
+        -0.604
+      ],
+      [
+        "people",
+        -0.604
+      ],
+      [
+        "symptoms",
+        -0.602
       ]
     ]
   },
   "status": "retrain",
   "retrain_recommended": true,
   "reasons": [
-    "low-confidence rate 42% > 25%"
+    "low-confidence rate 45% > 25%"
   ],
   "alerts": [
-    "LLM fallback rate 6% (provider errors or rate limits)"
+    "LLM fallback rate 5% (provider errors or rate limits)"
   ]
 }
