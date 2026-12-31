@@ -1,18 +1,16 @@
 {
-  "generated_at": "2026-12-30T13:08:22Z",
+  "generated_at": "2026-12-31T13:28:12Z",
   "window_days": 7,
   "model_version": "medrag-retriever/v1",
   "retriever": "bge-small",
-  "n_queries": 76,
-  "n_simulated": 76,
+  "n_queries": 36,
+  "n_simulated": 36,
   "daily": {
-    "2026-12-23": 40,
     "2026-12-25": 12,
     "2026-12-28": 12,
     "2026-12-29": 12
   },
   "daily_simulated": {
-    "2026-12-23": 40,
     "2026-12-25": 12,
     "2026-12-28": 12,
     "2026-12-29": 12
@@ -23,31 +21,23 @@
     "top_score_median": 0.8661210536956787,
     "query_words_median": 8.0
   },
-  "top_score_median": 0.839548,
-  "low_confidence_rate": 0.4473684210526316,
-  "latency_p50_ms": 6861.799999999999,
-  "latency_p95_ms": 11671.575,
-  "retrieval_p95_ms": 593.525,
-  "answer_p95_ms": 11671.575,
-  "llm_fallback_rate": 0.05263157894736842,
-  "llm_share": 0.9473684210526315,
-  "query_words_median": 9.5,
+  "top_score_median": 0.8395385,
+  "low_confidence_rate": 0.4444444444444444,
+  "latency_p50_ms": 1231.25,
+  "latency_p95_ms": 10813.775,
+  "retrieval_p95_ms": 756.125,
+  "answer_p95_ms": 10813.775,
+  "llm_fallback_rate": 0.027777777777777776,
+  "llm_share": 0.9722222222222222,
+  "query_words_median": 9.0,
   "low_confidence_examples": [
     {
       "query": "what is the capital of australia",
       "top_score": 0.543273
     },
     {
-      "query": "recipe for vegan chocolate cake",
-      "top_score": 0.59352
-    },
-    {
       "query": "how to fix a leaking kitchen tap",
       "top_score": 0.613616
-    },
-    {
-      "query": "wellbutrin xl 150. how to taper off",
-      "top_score": 0.63252
     },
     {
       "query": "I have a question for your website an it seems to have difficulty answering .. I want to know if you take Gabamentine an hydrocodene together what would happen? ; if I take them separately it don't wo",
@@ -58,14 +48,6 @@
       "top_score": 0.659117
     },
     {
-      "query": "CITROBACTOR FREUNDII.. CITROBACTOR FREUNDII. Does ciprofaxin work well? Is there a better drug if so what",
-      "top_score": 0.663514
-    },
-    {
-      "query": "vdrl positive. vdrl positive patients please tell me what are he doing . Diagnosis and precaution",
-      "top_score": 0.706557
-    },
-    {
       "query": "Can cancer spread through blood contact. Sir, after giving an insulin injection to my uncle who is a cancer patient the needle accidentally pined my finger. Is there a problem for me? Plz reply",
       "top_score": 0.711787
     },
@@ -74,12 +56,28 @@
       "top_score": 0.712566
     },
     {
-      "query": "general health. What are the causes of rib cage pain? And and the remedy",
-      "top_score": 0.72229
+      "query": "CVID. I have recently been diagnosed with CVID. As a person with thyroid a thyroid tumor greater than 1 cm. and several thyroid cysys I am concerned about cancer. What are the current stats. The tumor",
+      "top_score": 0.744103
     },
     {
-      "query": "General health. i want to know more about aeortic stenosis",
-      "top_score": 0.739945
+      "query": "abscess teeth. Can an abscess teeth cause a heart attack",
+      "top_score": 0.753985
+    },
+    {
+      "query": "about uveitis. IS THE UVEITIS, AN AUTOIMMUNE DISEASE?",
+      "top_score": 0.76701
+    },
+    {
+      "query": "Beckwith-Wieddeman Syndrome. . Beckwith-Wieddeman Syndrome. I would like to request further knowledge on this specific disorder",
+      "top_score": 0.775133
+    },
+    {
+      "query": "shingles . need to know about the work place and someone having shingles, especially while handling food",
+      "top_score": 0.777611
+    },
+    {
+      "query": "Do you have information about Potassium",
+      "top_score": 0.787328
     }
   ],
   "feedback": {
@@ -88,99 +86,99 @@
     "down_rate": null
   },
   "drift": {
-    "auc": 0.6551315789473684,
+    "auc": 0.6414583333333334,
     "threshold": 0.75,
     "production_terms": [
       [
-        "general",
-        1.131
-      ],
-      [
-        "autoimmune",
-        0.945
-      ],
-      [
-        "age",
-        0.94
-      ],
-      [
-        "fever",
-        0.929
+        "spinal",
+        1.066
       ],
       [
         "syndrome inherited",
-        0.852
+        1.042
       ],
       [
-        "health",
-        0.743
+        "lymphoma",
+        1.009
       ],
       [
         "capital",
-        0.699
+        0.797
       ],
       [
         "capital australia",
-        0.699
+        0.797
       ],
       [
         "australia",
-        0.699
+        0.797
       ],
       [
-        "blood",
-        0.671
+        "stromal",
+        0.794
+      ],
+      [
+        "gastrointestinal",
+        0.794
+      ],
+      [
+        "gastrointestinal stromal",
+        0.794
+      ],
+      [
+        "tumor",
+        0.793
+      ],
+      [
+        "pulmonary",
+        0.75
       ],
       [
         "work",
-        0.666
-      ],
-      [
-        "started",
-        0.614
+        0.656
       ]
     ],
     "reference_terms": [
       [
-        "outlook",
-        -1.346
-      ],
-      [
         "diagnose",
-        -1.34
+        -1.448
       ],
       [
-        "risk",
-        -0.736
-      ],
-      [
-        "dystrophy",
-        -0.731
+        "outlook",
+        -1.222
       ],
       [
         "type",
-        -0.616
+        -0.974
       ],
       [
-        "people affected",
-        -0.604
+        "treatments",
+        -0.94
+      ],
+      [
+        "causes",
+        -0.747
+      ],
+      [
+        "risk",
+        -0.684
+      ],
+      [
+        "dystrophy",
+        -0.625
       ],
       [
         "people",
-        -0.604
-      ],
-      [
-        "symptoms",
-        -0.602
+        -0.539
       ]
     ]
   },
   "status": "retrain",
   "retrain_recommended": true,
   "reasons": [
-    "low-confidence rate 45% > 25%"
+    "low-confidence rate 44% > 25%"
   ],
   "alerts": [
-    "LLM fallback rate 5% (provider errors or rate limits)"
+    "LLM fallback rate 3% (provider errors or rate limits)"
   ]
 }
