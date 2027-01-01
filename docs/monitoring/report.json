@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-31T13:28:12Z",
+  "generated_at": "2027-01-01T13:59:02Z",
   "window_days": 7,
   "model_version": "medrag-retriever/v1",
   "retriever": "bge-small",
   "n_queries": 36,
   "n_simulated": 36,
   "daily": {
-    "2026-12-25": 12,
     "2026-12-28": 12,
-    "2026-12-29": 12
+    "2026-12-29": 12,
+    "2027-01-01": 12
   },
   "daily_simulated": {
-    "2026-12-25": 12,
     "2026-12-28": 12,
-    "2026-12-29": 12
+    "2026-12-29": 12,
+    "2027-01-01": 12
   },
   "low_confidence_threshold": 0.8156233251094818,
   "reference": {
@@ -21,12 +21,12 @@
     "top_score_median": 0.8661210536956787,
     "query_words_median": 8.0
   },
-  "top_score_median": 0.8395385,
-  "low_confidence_rate": 0.4444444444444444,
-  "latency_p50_ms": 1231.25,
-  "latency_p95_ms": 10813.775,
-  "retrieval_p95_ms": 756.125,
-  "answer_p95_ms": 10813.775,
+  "top_score_median": 0.8348679999999999,
+  "low_confidence_rate": 0.4166666666666667,
+  "latency_p50_ms": 1134.25,
+  "latency_p95_ms": 11147.525,
+  "retrieval_p95_ms": 460.125,
+  "answer_p95_ms": 11147.525,
   "llm_fallback_rate": 0.027777777777777776,
   "llm_share": 0.9722222222222222,
   "query_words_median": 9.0,
@@ -44,12 +44,8 @@
       "top_score": 0.64477
     },
     {
-      "query": "calcitonin salmon nasal spray.. calcitonin salmon nasal spray. I picked up a bottle of above but noted it had NOT been refrigerated for at least the 3 days since Rx was filled. Box and literature stat",
-      "top_score": 0.659117
-    },
-    {
-      "query": "Can cancer spread through blood contact. Sir, after giving an insulin injection to my uncle who is a cancer patient the needle accidentally pined my finger. Is there a problem for me? Plz reply",
-      "top_score": 0.711787
+      "query": "amphetamine salts 20 mg. are they gluten free",
+      "top_score": 0.672989
     },
     {
       "query": "Plantar Fasiciitis. Is it true that more likely than not that Plantar fasiciitis could be aggravated by a consistancy of weight bearing activities? Are there other forms of aggravation? if so will you",
@@ -78,6 +74,10 @@
     {
       "query": "Do you have information about Potassium",
       "top_score": 0.787328
+    },
+    {
+      "query": "Homozygout MTHFR A1298C Health Issues and long term prognosis?. What is your position on Homozygout MTHFR A1298C Health Issues and long term prognosis?",
+      "top_score": 0.787378
     }
   ],
   "feedback": {
@@ -86,97 +86,97 @@
     "down_rate": null
   },
   "drift": {
-    "auc": 0.6414583333333334,
+    "auc": 0.5525,
     "threshold": 0.75,
     "production_terms": [
       [
-        "spinal",
-        1.066
-      ],
-      [
-        "syndrome inherited",
-        1.042
-      ],
-      [
-        "lymphoma",
-        1.009
-      ],
-      [
-        "capital",
-        0.797
-      ],
-      [
-        "capital australia",
-        0.797
+        "tumors",
+        1.396
       ],
       [
         "australia",
-        0.797
+        0.937
       ],
       [
-        "stromal",
-        0.794
+        "capital",
+        0.937
       ],
       [
-        "gastrointestinal",
-        0.794
+        "capital australia",
+        0.937
       ],
       [
-        "gastrointestinal stromal",
-        0.794
+        "heart",
+        0.886
       ],
       [
-        "tumor",
-        0.793
+        "central",
+        0.798
       ],
       [
         "pulmonary",
-        0.75
+        0.792
+      ],
+      [
+        "tumor",
+        0.74
+      ],
+      [
+        "anemia",
+        0.723
       ],
       [
         "work",
-        0.656
+        0.713
+      ],
+      [
+        "kidney",
+        0.713
+      ],
+      [
+        "information",
+        0.619
       ]
     ],
     "reference_terms": [
       [
-        "diagnose",
-        -1.448
-      ],
-      [
         "outlook",
-        -1.222
+        -1.299
       ],
       [
-        "type",
-        -0.974
+        "diagnose",
+        -1.261
       ],
       [
         "treatments",
-        -0.94
+        -1.025
       ],
       [
-        "causes",
-        -0.747
-      ],
-      [
-        "risk",
-        -0.684
+        "type",
+        -0.981
       ],
       [
         "dystrophy",
-        -0.625
+        -0.624
+      ],
+      [
+        "people affected",
+        -0.584
       ],
       [
         "people",
-        -0.539
+        -0.584
+      ],
+      [
+        "affected",
+        -0.584
       ]
     ]
   },
   "status": "retrain",
   "retrain_recommended": true,
   "reasons": [
-    "low-confidence rate 44% > 25%"
+    "low-confidence rate 42% > 25%"
   ],
   "alerts": [
     "LLM fallback rate 3% (provider errors or rate limits)"
